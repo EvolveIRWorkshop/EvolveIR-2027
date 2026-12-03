@@ -2,9 +2,6 @@
 @media(max-width:760px){nav{grid-template-columns:1fr auto}.navlinks{display:none}.hero{min-height:600px}.hero .meta span:last-child{display:none}.hero h1{white-space:normal;font-size:22vw}.herofoot{display:block}.herofoot a{display:inline-block;margin-top:2rem}.about,.topics,.submit,.dates,.keynote,.organisers{padding:6rem 6vw}.label{margin-bottom:4rem}.twocol,.sectionhead,.keygrid{grid-template-columns:1fr}.twocol{margin-left:0;gap:1rem}.sectionhead>p{margin-top:2rem}.topiclist{margin-top:4rem}.topiclist article{grid-template-columns:38px 1fr}.topiclist ul{grid-column:2;margin-top:1rem}.paperlist>div{grid-template-columns:38px 1fr}.paperlist b{grid-column:2}.peoplelist a{grid-template-columns:35px 1fr 20px}.peoplelist p{grid-column:2}.peoplelist b{grid-column:3;grid-row:1}.initials{max-width:420px;margin-bottom:3rem}footer h2{white-space:normal;font-size:20vw}footer>.meta{display:block}footer>.meta span{display:block;margin-bottom:.4rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Preserve each organiser's complete original photograph without cropping. */
-.peoplecards img{object-fit:contain;background:#e7e3d8}
-
 /* Southampton editorial hero */
 .hero{position:relative;background:#17232c;color:#f7f4ec}
 .heroimage{position:absolute;inset:0;background-size:cover;background-position:center 48%;filter:saturate(.72) contrast(1.04);transform:scale(1.01)}
@@ -41,9 +38,6 @@
 @media(max-width:1100px){.submissiondetails:before,.sectionmark{display:none}.peoplecards{grid-template-columns:1fr}.submissionrules{grid-template-columns:1fr 1fr}.submissionrules div:nth-child(2){border-right:0}.submissionrules div{border-bottom:1px solid var(--line)}}
 @media(max-width:760px){.heroidentity{max-width:92%}.heroidentity .workshopdate,.heroidentity strong,.heroidentity>a{font-size:.66rem;white-space:normal}.submissiongrid{grid-template-columns:1fr;margin-top:4rem}.submissiongrid article{min-height:auto;padding:1.6rem}.submissionrules{grid-template-columns:1fr}.submissionrules div{border-right:0}.submitactions{align-items:flex-start;flex-direction:column}.participate{grid-template-columns:1fr;padding:2rem}.speakerfacts,.morespeakers{grid-template-columns:1fr}.speakerfacts span+span{border-left:0;border-top:1px solid #444843;padding-left:0}.morespeakers>strong{margin-top:1rem}.peoplecards>article{grid-template-columns:1fr}.peoplecards>article:nth-child(n) img,.peoplecards>article:nth-child(n) .photoplaceholder{order:0}.peoplecards img,.photoplaceholder{height:auto;min-height:0;aspect-ratio:1}.talktitle{flex-direction:column;gap:.4rem}.footerlinks{flex-direction:column;gap:1rem}}
 
-/* Keep Federica Cena's original portrait fully visible. */
-.peoplecards>article:nth-child(4) img{object-fit:cover;background:var(--paper);filter:none}
-
 /* EvolveIR identity and content refinements */
 .heroheading{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2.5rem)}
 .heroheading>img{width:clamp(120px,15vw,230px);height:auto;flex:0 0 auto;display:block}
@@ -65,7 +59,5 @@
 .committeecompact strong{text-transform:uppercase;letter-spacing:.1em;font-size:.7rem}
 .committeecompact small{color:var(--accent);font:700 .65rem var(--sans),sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .committee>.committeecompact>p{margin:0 0 0 auto;color:var(--muted);font-size:.7rem;text-transform:none;letter-spacing:0;font-weight:400}
-.peoplecards>article:nth-child(4) img{padding:0;background:var(--paper)}
-
 @media(max-width:1100px){.submissionlogo{display:none}.peoplecards>article:last-child{grid-column:auto;width:100%;grid-template-columns:1fr 1fr}.peoplecards>article:last-child>img,.peoplecards>article:last-child>div:last-child{grid-column:auto}}
 @media(max-width:760px){.heroheading{align-items:center;gap:.75rem}.heroheading>img{width:88px}.heroheading h1{font-size:13vw}.topicpoints{columns:1;margin-top:4rem}.committee{padding:2.5rem 6vw}.committee>.committeecompact{white-space:normal;flex-wrap:wrap}.committee>.committeecompact>p{width:100%;margin:0}.peoplecards>article:last-child{grid-template-columns:1fr}}

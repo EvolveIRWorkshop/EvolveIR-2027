@@ -31,17 +31,17 @@ const topics = [
 ];
 
 const submissions = [
-  ["Full papers", "12 pages", "Original research with a clear contribution, detailed methodology, repeatable experiments, and comparison with the state of the art."],
-  ["Reproducibility papers", "12 pages", "Replications or reproductions of prior work, including studies that test established methods in new domains, datasets, or evaluation settings."],
-  ["Short papers", "6 pages", "Novel and thought-provoking ideas, early results, and innovative applications relevant to evolving information access."],
-  ["Position papers", "4 pages", "New perspectives, research visions, open challenges, or experience reports connected to the workshop themes."]
+  ["Full papers", "6 pages", "Original research with a clear contribution, detailed methodology, repeatable experiments, and comparison with the state of the art."],
+  ["Reproducibility papers", "6 pages", "Replications or reproductions of prior work, including studies that test established methods in new domains, datasets, or evaluation settings."],
+  ["Short papers", "4 pages", "Novel and thought-provoking ideas, early results, and innovative applications relevant to evolving information access."],
+  ["Position papers", "3 pages", "New perspectives, research visions, open challenges, or experience reports connected to the workshop themes."]
 ];
 
 const organisers = [
   { name: "Het Darshan Mehta", affiliation: "Otto von Guericke University Magdeburg, Germany", image: "het.jpeg", url: "https://hetmehta.eu", bio: "PhD researcher working on fair and responsible AI, recommender systems, graph-based and knowledge-aware recommendation, and algorithmic fairness. He coordinates submissions, reviewer communication, the workshop website, and overall organisation." },
   { name: "Giulia Coucourde", affiliation: "University of Turin, Italy", image: "giulia-coucourde.jpeg", url: "https://dott-informatica.campusnet.unito.it/do/studenti.pl/Show?_id=802321", bio: "PhD researcher in Computer Science whose work focuses on user modelling, personalisation, lifelong learning, knowledge graphs, and large language models. Her doctoral research investigates dynamic and interpretable user knowledge representations that evolve through continuing interaction. She contributes expertise in continual user modelling, knowledge-aware adaptation, LLM-KG integration, and longitudinal evaluation." },
   { name: "Erasmo Purificato", affiliation: "European Commission, Joint Research Centre, Ispra, Italy", image: "erasmo.webp", url: "https://erasmopurif.com", bio: "Scientific Project Officer at the European Centre for Algorithmic Transparency. His research covers trustworthy algorithmic systems, algorithmic fairness, responsible AI, and user modelling. He supports the scientific programme, reviewer recruitment, and discussion sessions." },
-  { name: "Federica Cena", affiliation: "University of Turin, Italy", image: "federica-cena.png", url: "https://www.didattica-cps.unito.it/do/docenti.pl/Alias?federica.cena#tab-profilo", bio: "Associate Professor working at the intersection of artificial intelligence, user modelling, personalisation, and human-computer interaction, with particular attention to adaptive systems, diverse user needs, inclusive information access, and longitudinal user-centred evaluation." },
+  { name: "Federica Cena", affiliation: "University of Turin, Italy", image: "federica-cena.jpeg", url: "https://www.didattica-cps.unito.it/do/docenti.pl/Alias?federica.cena#tab-profilo", bio: "Associate Professor working at the intersection of artificial intelligence, user modelling, personalisation, and human-computer interaction, with particular attention to adaptive systems, diverse user needs, inclusive information access, and longitudinal user-centred evaluation." },
   { name: "Ernesto William De Luca", affiliation: "Otto von Guericke University Magdeburg, Germany", image: "ernesto.webp", url: "https://ernestodeluca.eu", bio: "Professor whose research spans information retrieval, recommender systems, machine learning, user modelling, natural language processing, semantic technologies, and human-centred AI. He contributes extensive experience in workshop organisation and community building." }
 ];
 
@@ -55,7 +55,7 @@ export default function Home() {
   return <main>
     <nav>
       <a className="wordmark" href="#top">EvolveIR <span>2027</span></a>
-      <div className="navlinks"><a href="#about">About</a><a href="#topics">Topics</a><a href="#submit">Call for papers</a><a href="#people">People</a><a href="#committee">Committee</a></div>
+      <div className="navlinks"><a href="#about">About</a><a href="#topics">Topics</a><a href="#submit">Call for papers</a><a href="#keynote">Keynote speaker</a><a href="#organisers">Organisers</a><a href="#committee">Committee</a></div>
       <a className="navdate" href="#submit">Submit</a>
     </nav>
 
@@ -92,7 +92,7 @@ export default function Home() {
     <section className="submit" id="submit">
       <Label n="03">Call for papers</Label>
       <motion.div className="sectionhead" {...reveal}><h2>Submit your work.</h2><p>Choose the paper format that best fits your contribution to evolving information retrieval and recommendation.</p></motion.div>
-      <div className="submissiongrid">{submissions.map(([name, length, description], i) => <motion.article {...reveal} key={name}><span>0{i + 1}</span><div><h3>{name}</h3><strong>{length} + references</strong><p>{description}</p></div></motion.article>)}</div>
+      <div className="submissiongrid">{submissions.map(([name, length, description], i) => <motion.article key={name} {...reveal}><span>0{i + 1}</span><div><h3>{name}</h3><strong>{length} + references</strong><p>{description}</p></div></motion.article>)}</div>
       <motion.div className="submissionrules" {...reveal}>
         <div><span>Language</span><strong>English</strong></div><div><span>Format</span><strong>PDF · Springer template</strong></div><div><span>Review</span><strong>Double-blind · 2 reviewers</strong></div><div><span>Presentation</span><strong>At least one author must attend</strong></div>
       </motion.div>
@@ -101,11 +101,12 @@ export default function Home() {
         <img className="submissionlogo" src={`${base}/evolveir-logo-dark.png`} alt="EvolveIR 2027 logo" />
         <h3>Submission details</h3>
         <p>Submissions must be original and must not have been previously published or accepted for publication in substantially similar form in a peer-reviewed journal, conference, or workshop.</p>
-        <p>Authors should consult <a href="https://resource-cms.springernature.com/springer-cms/rest/v1/content/19242230/data/v13" target="_blank" rel="noreferrer">Springer&rsquo;s author guidelines</a> and use the proceedings templates in <a href="https://resource-cms.springernature.com/springer-cms/rest/v1/content/19238648/data/v7" target="_blank" rel="noreferrer">LaTeX</a>, including the <a href="https://www.overleaf.com/latex/templates/springer-lecture-notes-in-computer-science/kzwwpvhwnvfj" target="_blank" rel="noreferrer">Overleaf template</a>, or <a href="https://resource-cms.springernature.com/springer-cms/rest/v1/content/19238706/data/v3" target="_blank" rel="noreferrer">Word</a>.</p>
-        <p>Papers must be submitted as PDF files. The EvolveIR submission link will be announced here when available.</p>
+        <p>Authors should consult Springer&rsquo;s authors&rsquo; guidelines and use their proceedings templates, either for LaTeX or for Word (to be found at <a href="https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines" target="_blank" rel="noreferrer">https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines</a>), for the preparation of their papers. Springer encourages authors to include their ORCIDs in their papers (<a href="https://www.springer.com/gp/authors-editors/orcid" target="_blank" rel="noreferrer">https://www.springer.com/gp/authors-editors/orcid</a>).</p>
+        <p>All submissions must be written in English. Papers must be submitted as PDF files. The EvolveIR submission link will be announced here when available.</p>
         <p>Submissions that are not properly anonymised, do not comply with the template, or do not follow these guidelines may be rejected without review.</p>
-        <p>Accepted papers and material generated during the meeting will be made available on the workshop website. Proceedings information will be announced after confirmation of the ECIR 2027 publication arrangements. Authors of selected papers may be invited to submit an extended version to a journal special issue.</p>
-        <p>Authors, programme committee members, and organisers are expected to follow the <a href="https://www.acm.org/special-interest-groups/volunteer-resources/acm-conflict-of-interest-policy" target="_blank" rel="noreferrer">ACM Conflict of Interest Policy</a> and the <a href="https://www.acm.org/code-of-ethics" target="_blank" rel="noreferrer">ACM Code of Ethics and Professional Conduct</a>.</p>
+        <p>In addition, the corresponding author of each accepted paper, acting on behalf of all of the authors of that paper, must complete and sign a Consent-to-Publish form. The corresponding author signing the copyright form should match the corresponding author marked on the paper. Once the paper has been submitted, changes relating to its authorship cannot be made.</p>
+        <p>Accepted papers and material generated during the meeting will be made available on the workshop website. Proceedings information will be announced after confirmation of the ECIR 2027 publication arrangements. Authors of selected papers may be invited to submit an extended version to a journal special issue. Accepted papers will have to be presented at the workshop by one of the authors in person, and at least one author for each accepted contribution will be required to register and attend.</p>
+        <p>Authors, programme committee members, and organisers are expected to follow the <a href="https://www.acm.org/publications/policies/new-acm-policy-on-authorship" target="_blank" rel="noreferrer">ACM Policy on Authorship</a>, the <a href="https://www.acm.org/special-interest-groups/volunteer-resources/acm-conflict-of-interest-policy" target="_blank" rel="noreferrer">ACM Conflict of Interest Policy</a>, and the <a href="https://www.acm.org/code-of-ethics" target="_blank" rel="noreferrer">ACM Code of Ethics and Professional Conduct</a>.</p>
       </div>
       <motion.aside className="participate" {...reveal}><span>Participation</span><div><h3>Join the discussion.</h3><p>An accepted paper is not required to attend. ECIR participants interested in evolving retrieval, recommendation, user modelling, continual learning, RAG, and responsible information access are welcome.</p><div className="participatelinks"><a href="#submit">Read the call for papers ↑</a><a className="registerbutton" href="https://www.ecir2027.co.uk/registration" target="_blank" rel="noreferrer">Register here ↗</a></div></div></motion.aside>
     </section>
@@ -114,11 +115,11 @@ export default function Home() {
       <div className="sectionmark" aria-hidden="true">EvolveIR <em>2027</em></div>
       <Label n="04">Important dates</Label>
       <motion.h2 {...reveal}>Save the date.</motion.h2>
-      <div className="datelist">{["Submission deadline", "Acceptance notification", "Camera-ready deadline"].map(item => <motion.div {...reveal} key={item}><span>{item}</span><strong>To be announced</strong></motion.div>)}<motion.div {...reveal} className="confirmed"><span>Workshop</span><strong>25 March 2027</strong></motion.div></div>
+      <div className="datelist">{["Submission deadline", "Acceptance notification", "Camera-ready deadline"].map(item => <motion.div key={item} {...reveal}><span>{item}</span><strong>To be announced</strong></motion.div>)}<motion.div {...reveal} className="confirmed"><span>Workshop</span><strong>25 March 2027</strong></motion.div></div>
       <p>All paper deadlines are 23:59 Anywhere on Earth (AoE).</p>
     </section>
 
-    <section className="keynote dark" id="people">
+    <section className="keynote dark" id="keynote">
       <Label n="05">Keynote speakers</Label>
       <div className="keygrid">
         <motion.div className="speakerphoto" {...reveal}><img src={`${base}/people/ludovico.webp`} alt="Ludovico Boratto" /></motion.div>
@@ -126,10 +127,10 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="organisers">
+    <section className="organisers" id="organisers">
       <Label n="06">Organisers</Label>
       <motion.h2 {...reveal}>The organising committee.</motion.h2>
-      <div className="peoplecards">{organisers.map(({ name, affiliation, image, url, bio }) => <motion.article {...reveal} key={name}>{image ? <img src={`${base}/people/${image}`} alt={name} /> : <div className="photoplaceholder" role="img" aria-label={`Photograph of ${name} to be added`}><span>Photo</span><small>To be added</small></div>}<div><h3>{name}</h3><p className="affiliation">{affiliation}</p><p className="organiserbio">{bio}</p><a href={url} target="_blank" rel="noreferrer">View profile ↗</a></div></motion.article>)}</div>
+      <div className="peoplecards">{organisers.map(({ name, affiliation, image, url, bio }) => <motion.article key={name} {...reveal}>{image ? <img src={`${base}/people/${image}`} alt={name} /> : <div className="photoplaceholder" role="img" aria-label={`Photograph of ${name} to be added`}><span>Photo</span><small>To be added</small></div>}<div><h3>{name}</h3><p className="affiliation">{affiliation}</p><p className="organiserbio">{bio}</p><a href={url} target="_blank" rel="noreferrer">View profile ↗</a></div></motion.article>)}</div>
     </section>
 
     <section className="committee" id="committee">
