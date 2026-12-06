@@ -94,18 +94,18 @@ export default function Home() {
       <motion.div className="sectionhead" {...reveal}><h2>Submit your work.</h2><p>Choose the paper format that best fits your contribution to evolving information retrieval and recommendation.</p></motion.div>
       <div className="submissiongrid">{submissions.map(([name, length, description], i) => <motion.article key={name} {...reveal}><span>0{i + 1}</span><div><h3>{name}</h3><strong>{length} + references</strong><p>{description}</p></div></motion.article>)}</div>
       <motion.div className="submissionrules" {...reveal}>
-        <div><span>Language</span><strong>English</strong></div><div><span>Format</span><strong>PDF · Springer template</strong></div><div><span>Review</span><strong>Double-blind · 2 reviewers</strong></div><div><span>Presentation</span><strong>At least one author must attend</strong></div>
+        <div><span>Language</span><strong>English</strong></div><div><span>Format</span><strong>PDF · CEUR-ART</strong></div><div><span>Review</span><strong>Double-blind · 2 reviewers</strong></div><div><span>Presentation</span><strong>At least one author must attend</strong></div>
       </motion.div>
-      <div className="submitactions"><a className="primarybutton disabledbutton" aria-disabled="true">Submit your paper</a><span>Submission link will be announced.</span></div>
+      <div className="submitactions"><a className="primarybutton disabledbutton" aria-disabled="true">Submit your paper</a><span>EasyChair submission link will be announced.</span></div>
       <div className="submissiondetails">
         <img className="submissionlogo" src={`${base}/evolveir-logo-dark.png`} alt="EvolveIR 2027 logo" />
         <h3>Submission details</h3>
-        <p>Submissions must be original and must not have been previously published or accepted for publication in substantially similar form in a peer-reviewed journal, conference, or workshop.</p>
-        <p>Authors should consult Springer&rsquo;s authors&rsquo; guidelines and use their proceedings templates, either for LaTeX or for Word (to be found at <a href="https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines" target="_blank" rel="noreferrer">https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines</a>), for the preparation of their papers. Springer encourages authors to include their ORCIDs in their papers (<a href="https://www.springer.com/gp/authors-editors/orcid" target="_blank" rel="noreferrer">https://www.springer.com/gp/authors-editors/orcid</a>).</p>
-        <p>All submissions must be written in English. Papers must be submitted as PDF files. The EvolveIR submission link will be announced here when available.</p>
-        <p>Submissions that are not properly anonymised, do not comply with the template, or do not follow these guidelines may be rejected without review.</p>
-        <p>In addition, the corresponding author of each accepted paper, acting on behalf of all of the authors of that paper, must complete and sign a Consent-to-Publish form. The corresponding author signing the copyright form should match the corresponding author marked on the paper. Once the paper has been submitted, changes relating to its authorship cannot be made.</p>
-        <p>Accepted papers and material generated during the meeting will be made available on the workshop website. Proceedings information will be announced after confirmation of the ECIR 2027 publication arrangements. Authors of selected papers may be invited to submit an extended version to a journal special issue. Accepted papers will have to be presented at the workshop by one of the authors in person, and at least one author for each accepted contribution will be required to register and attend.</p>
+        <p>Submissions must be original and must not have been previously published or accepted for publication in substantially similar form in a peer-reviewed journal, conference, or workshop. Preprints deposited on arXiv or similar repositories are eligible.</p>
+        <p>Authors should prepare their papers using the CEUR-ART one-column template (LaTeX or Word). Use the <a href="https://www.overleaf.com/latex/templates/template-for-submissions-to-ceur-workshop-proceedings-ceur-ws-dot-org/wqyfdgftmcfw" target="_blank" rel="noreferrer">Overleaf CEUR-ART template</a> or download the <a href="http://ceur-ws.org/Vol-XXX/CEURART.zip" target="_blank" rel="noreferrer">offline CEUR-ART package</a>. Further CEUR submission guidance is available at <a href="https://ceur-ws.org/HOWTOSUBMIT.html" target="_blank" rel="noreferrer">ceur-ws.org/HOWTOSUBMIT.html</a>.</p>
+        <p>All submissions must be written in English and submitted as anonymised PDF files through EasyChair. The EvolveIR EasyChair link will be announced here when submissions open.</p>
+        <p>Submissions that are not properly anonymised, do not comply with the CEUR-ART template, or do not follow these guidelines may be rejected without review.</p>
+        <p>Accepted papers are planned for publication in CEUR Workshop Proceedings, subject to the number of eligible contributions and CEUR publication requirements. Camera-ready formatting, licenses, and author agreements will be communicated after acceptance. Authors of selected papers may be invited to submit an extended version to a journal special issue.</p>
+        <p>Accepted papers will have to be presented at the workshop by one of the authors in person, and at least one author for each accepted contribution will be required to register and attend.</p>
         <p>Authors, programme committee members, and organisers are expected to follow the <a href="https://www.acm.org/publications/policies/new-acm-policy-on-authorship" target="_blank" rel="noreferrer">ACM Policy on Authorship</a>, the <a href="https://www.acm.org/special-interest-groups/volunteer-resources/acm-conflict-of-interest-policy" target="_blank" rel="noreferrer">ACM Conflict of Interest Policy</a>, and the <a href="https://www.acm.org/code-of-ethics" target="_blank" rel="noreferrer">ACM Code of Ethics and Professional Conduct</a>.</p>
       </div>
       <motion.aside className="participate" {...reveal}><span>Participation</span><div><h3>Join the discussion.</h3><p>An accepted paper is not required to attend. ECIR participants interested in evolving retrieval, recommendation, user modelling, continual learning, RAG, and responsible information access are welcome.</p><div className="participatelinks"><a href="#submit">Read the call for papers ↑</a><a className="registerbutton" href="https://www.ecir2027.co.uk/registration" target="_blank" rel="noreferrer">Register here ↗</a></div></div></motion.aside>
@@ -115,7 +115,13 @@ export default function Home() {
       <div className="sectionmark" aria-hidden="true">EvolveIR <em>2027</em></div>
       <Label n="04">Important dates</Label>
       <motion.h2 {...reveal}>Save the date.</motion.h2>
-      <div className="datelist">{["Submission deadline", "Acceptance notification", "Camera-ready deadline"].map(item => <motion.div key={item} {...reveal}><span>{item}</span><strong>To be announced</strong></motion.div>)}<motion.div {...reveal} className="confirmed"><span>Workshop</span><strong>25 March 2027</strong></motion.div></div>
+      <div className="datelist">
+        <motion.div key="abstract" {...reveal}><span>Abstract submission</span><strong>10 January 2027</strong></motion.div>
+        <motion.div key="submission" {...reveal}><span>Paper submission</span><strong>17 January 2027</strong></motion.div>
+        <motion.div key="notification" {...reveal}><span>Acceptance notification</span><strong>3 February 2027</strong></motion.div>
+        <motion.div key="camera" {...reveal}><span>Camera-ready deadline</span><strong>To be announced</strong></motion.div>
+        <motion.div {...reveal} className="confirmed"><span>Workshop</span><strong>25 March 2027</strong></motion.div>
+      </div>
       <p>All paper deadlines are 23:59 Anywhere on Earth (AoE).</p>
     </section>
 
