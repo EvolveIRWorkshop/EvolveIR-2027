@@ -37,6 +37,24 @@ const submissions = [
   ["Position papers", "3 pages", "New perspectives, research visions, open challenges, or experience reports connected to the workshop themes."]
 ];
 
+const programmeCommittee = [
+  "Allegra De Filippo",
+  "Alessandro Francesco Maria Martina",
+  "Alessandro Petruzzelli",
+  "Angelo Geninatti Cossatin",
+  "Bianca Maria Deconcini",
+  "Cataldo Musto",
+  "Fabio Ferrero",
+  "Giuseppe Spillo",
+  "Laurentiu Jr Marius Zaharia",
+  "Ludovico Boratto",
+  "Marco de Gemmis",
+  "Marco Polignano",
+  "Michael Oliverio",
+  "Noemi Mauro",
+  "Sabrina Villata"
+];
+
 const organisers = [
   { name: "Het Darshan Mehta", affiliation: "Otto von Guericke University Magdeburg, Germany", image: "het.jpeg", url: "https://hetmehta.eu", bio: "PhD researcher working on fair and responsible AI, recommender systems, graph-based and knowledge-aware recommendation, and algorithmic fairness. He coordinates submissions, reviewer communication, the workshop website, and overall organisation." },
   { name: "Giulia Coucourde", affiliation: "University of Turin, Italy", image: "giulia-coucourde.jpeg", url: "https://dott-informatica.campusnet.unito.it/do/studenti.pl/Show?_id=802321", bio: "PhD researcher in Computer Science whose work focuses on user modelling, personalisation, lifelong learning, knowledge graphs, and large language models. Her doctoral research investigates dynamic and interpretable user knowledge representations that evolve through continuing interaction. She contributes expertise in continual user modelling, knowledge-aware adaptation, LLM-KG integration, and longitudinal evaluation." },
@@ -96,13 +114,13 @@ export default function Home() {
       <motion.div className="submissionrules" {...reveal}>
         <div><span>Language</span><strong>English</strong></div><div><span>Format</span><strong>PDF · CEUR-ART</strong></div><div><span>Review</span><strong>Double-blind · 2 reviewers</strong></div><div><span>Presentation</span><strong>At least one author must attend</strong></div>
       </motion.div>
-      <div className="submitactions"><a className="primarybutton disabledbutton" aria-disabled="true">Submit your paper</a><span>EasyChair submission link will be announced.</span></div>
+      <div className="submitactions"><a className="primarybutton" href="https://easychair.org/conferences/?conf=evolveir2027" target="_blank" rel="noreferrer">Submit your paper</a><span>Submissions are open via EasyChair.</span></div>
       <div className="submissiondetails">
         <img className="submissionlogo" src={`${base}/evolveir-logo-dark.png`} alt="EvolveIR 2027 logo" />
         <h3>Submission details</h3>
         <p>Submissions must be original and must not have been previously published or accepted for publication in substantially similar form in a peer-reviewed journal, conference, or workshop. Preprints deposited on arXiv or similar repositories are eligible.</p>
         <p>Authors should prepare their papers using the CEUR-ART one-column template (LaTeX or Word). Use the <a href="https://www.overleaf.com/latex/templates/template-for-submissions-to-ceur-workshop-proceedings-ceur-ws-dot-org/wqyfdgftmcfw" target="_blank" rel="noreferrer">Overleaf CEUR-ART template</a> or download the <a href="http://ceur-ws.org/Vol-XXX/CEURART.zip" target="_blank" rel="noreferrer">offline CEUR-ART package</a>. Further CEUR submission guidance is available at <a href="https://ceur-ws.org/HOWTOSUBMIT.html" target="_blank" rel="noreferrer">ceur-ws.org/HOWTOSUBMIT.html</a>.</p>
-        <p>All submissions must be written in English and submitted as anonymised PDF files through EasyChair. The EvolveIR EasyChair link will be announced here when submissions open.</p>
+        <p>All submissions must be written in English and submitted as anonymised PDF files through <a href="https://easychair.org/conferences/?conf=evolveir2027" target="_blank" rel="noreferrer">EasyChair</a>.</p>
         <p>Submissions that are not properly anonymised, do not comply with the CEUR-ART template, or do not follow these guidelines may be rejected without review.</p>
         <p>Accepted papers are planned for publication in CEUR Workshop Proceedings, subject to the number of eligible contributions and CEUR publication requirements. Camera-ready formatting, licenses, and author agreements will be communicated after acceptance. Authors of selected papers may be invited to submit an extended version to a journal special issue.</p>
         <p>Accepted papers will have to be presented at the workshop by one of the authors in person, and at least one author for each accepted contribution will be required to register and attend.</p>
@@ -140,7 +158,9 @@ export default function Home() {
     </section>
 
     <section className="committee" id="committee">
-      <motion.div className="committeecompact" {...reveal}><span>07</span><strong>Programme committee</strong><small>To be announced</small><p>Members will be added following confirmation and invitation.</p></motion.div>
+      <Label n="07">Programme committee</Label>
+      <motion.h2 {...reveal}>Reviewers for EvolveIR 2027.</motion.h2>
+      <motion.ul className="pclist" {...reveal}>{programmeCommittee.map(name => <li key={name}>{name}</li>)}</motion.ul>
     </section>
 
     <footer><div className="meta"><span>25 March 2027</span><span>Southampton, United Kingdom</span></div><h2>EvolveIR <em>2027</em></h2><div className="footerlinks"><a href="https://www.ecir2027.co.uk/" target="_blank" rel="noreferrer">ECIR 2027 ↗</a><a href="mailto:het.mehta@ovgu.de">Contact ↗</a><a href="https://commons.wikimedia.org/wiki/File:Town_quay_southampton_march_2025.JPG" target="_blank" rel="noreferrer">Photo: Geni · CC BY-SA 4.0 ↗</a></div></footer>
