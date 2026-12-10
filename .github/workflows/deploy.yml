@@ -21,6 +21,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Set repo variable NEXT_PUBLIC_GOATCOUNTER_SITE to your GoatCounter code (e.g. evolveir).
+          # Leave empty until the GoatCounter site exists; stats stay private in your dashboard.
+          NEXT_PUBLIC_GOATCOUNTER_SITE: ${{ vars.NEXT_PUBLIC_GOATCOUNTER_SITE }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,13 +1,19 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-const reveal = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
-};
+function useReveal() {
+  const reduce = useReducedMotion();
+  if (reduce) return { initial: false };
+  // Y-only motion so content stays readable if IntersectionObserver never fires
+  // (hash jumps, overflow ancestors, or reduced browser environments).
+  return {
+    initial: { y: 20 },
+    whileInView: { y: 0 },
+    viewport: { once: true, amount: 0.01, margin: "0px 0px 80px 0px" },
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
+  };
+}
 
 const topics = [
   "Temporal and evolving information retrieval",
@@ -37,6 +43,20 @@ const submissions = [
   ["Position papers", "3 pages", "New perspectives, research visions, open challenges, or experience reports connected to the workshop themes."]
 ];
 
+const programmeCommittee = [
+  { name: "Alessandro Francesco Maria Martina", affiliation: "University of Bari Aldo Moro / University of Pisa, Italy" },
+  { name: "Alessandro Petruzzelli", affiliation: "University of Bari Aldo Moro, Italy" },
+  { name: "Allegra De Filippo", affiliation: "University of Bologna, Italy" },
+  { name: "Angelo Geninatti Cossatin", affiliation: "University of Turin, Italy" },
+  { name: "Bianca Maria Deconcini", affiliation: "University of Turin, Italy" },
+  { name: "Fabio Ferrero", affiliation: "University of Turin, Italy" },
+  { name: "Laurentiu Jr Marius Zaharia", affiliation: "University of Turin, Italy" },
+  { name: "Ludovico Boratto", affiliation: "University of Cagliari, Italy" },
+  { name: "Marco de Gemmis", affiliation: "University of Bari Aldo Moro, Italy" },
+  { name: "Marco Polignano", affiliation: "University of Bari Aldo Moro, Italy" },
+  { name: "Noemi Mauro", affiliation: "University of Turin, Italy" }
+];
+
 const organisers = [
   { name: "Het Darshan Mehta", affiliation: "Otto von Guericke University Magdeburg, Germany", image: "het.jpeg", url: "https://hetmehta.eu", bio: "PhD researcher working on fair and responsible AI, recommender systems, graph-based and knowledge-aware recommendation, and algorithmic fairness. He coordinates submissions, reviewer communication, the workshop website, and overall organisation." },
   { name: "Giulia Coucourde", affiliation: "University of Turin, Italy", image: "giulia-coucourde.jpeg", url: "https://dott-informatica.campusnet.unito.it/do/studenti.pl/Show?_id=802321", bio: "PhD researcher in Computer Science whose work focuses on user modelling, personalisation, lifelong learning, knowledge graphs, and large language models. Her doctoral research investigates dynamic and interpretable user knowledge representations that evolve through continuing interaction. She contributes expertise in continual user modelling, knowledge-aware adaptation, LLM-KG integration, and longitudinal evaluation." },
@@ -51,6 +71,7 @@ function Label({ n, children }) {
 
 export default function Home() {
   const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const reveal = useReveal();
 
   return <main>
     <nav>
@@ -116,7 +137,6 @@ export default function Home() {
       <Label n="04">Important dates</Label>
       <motion.h2 {...reveal}>Save the date.</motion.h2>
       <div className="datelist">
-        <motion.div key="abstract" {...reveal}><span>Abstract submission</span><strong>10 January 2027</strong></motion.div>
         <motion.div key="submission" {...reveal}><span>Paper submission</span><strong>17 January 2027</strong></motion.div>
         <motion.div key="notification" {...reveal}><span>Acceptance notification</span><strong>3 February 2027</strong></motion.div>
         <motion.div key="camera" {...reveal}><span>Camera-ready deadline</span><strong>To be announced</strong></motion.div>
@@ -140,7 +160,14 @@ export default function Home() {
     </section>
 
     <section className="committee" id="committee">
-      <motion.div className="committeecompact" {...reveal}><span>07</span><strong>Programme committee</strong><small>To be announced</small><p>Members will be added following confirmation and invitation.</p></motion.div>
+      <Label n="07">Programme committee</Label>
+      <motion.h2 {...reveal}>Reviewers for EvolveIR 2027.</motion.h2>
+      <motion.ul className="pclist" {...reveal}>{programmeCommittee.map(({ name, affiliation }) => (
+        <li key={name}>
+          <b className="pcname">{name}</b>
+          <span className="pcaff"> — {affiliation}</span>
+        </li>
+      ))}</motion.ul>
     </section>
 
     <footer><div className="meta"><span>25 March 2027</span><span>Southampton, United Kingdom</span></div><h2>EvolveIR <em>2027</em></h2><div className="footerlinks"><a href="https://www.ecir2027.co.uk/" target="_blank" rel="noreferrer">ECIR 2027 ↗</a><a href="mailto:het.mehta@ovgu.de">Contact ↗</a><a href="https://commons.wikimedia.org/wiki/File:Town_quay_southampton_march_2025.JPG" target="_blank" rel="noreferrer">Photo: Geni · CC BY-SA 4.0 ↗</a></div></footer>
