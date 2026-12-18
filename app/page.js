@@ -51,7 +51,6 @@ const programmeCommittee = [
   { name: "Bianca Maria Deconcini", affiliation: "University of Turin, Italy" },
   { name: "Fabio Ferrero", affiliation: "University of Turin, Italy" },
   { name: "Laurentiu Jr Marius Zaharia", affiliation: "University of Turin, Italy" },
-  { name: "Ludovico Boratto", affiliation: "University of Cagliari, Italy" },
   { name: "Marco de Gemmis", affiliation: "University of Bari Aldo Moro, Italy" },
   { name: "Marco Polignano", affiliation: "University of Bari Aldo Moro, Italy" },
   { name: "Noemi Mauro", affiliation: "University of Turin, Italy" }
@@ -115,7 +114,7 @@ export default function Home() {
       <motion.div className="sectionhead" {...reveal}><h2>Submit your work.</h2><p>Choose the paper format that best fits your contribution to evolving information retrieval and recommendation.</p></motion.div>
       <div className="submissiongrid">{submissions.map(([name, length, description], i) => <motion.article key={name} {...reveal}><span>0{i + 1}</span><div><h3>{name}</h3><strong>{length} + references</strong><p>{description}</p></div></motion.article>)}</div>
       <motion.div className="submissionrules" {...reveal}>
-        <div><span>Language</span><strong>English</strong></div><div><span>Format</span><strong>PDF · CEUR-ART</strong></div><div><span>Review</span><strong>Double-blind · 2 reviewers</strong></div><div><span>Presentation</span><strong>At least one author must attend</strong></div>
+        <div><span>Language</span><strong>English</strong></div><div><span>Format</span><strong>PDF · CEUR-ART</strong></div><div><span>Review</span><strong>Single-blind · at least 2 reviewers</strong></div><div><span>Presentation</span><strong>At least one author must attend</strong></div>
       </motion.div>
       <div className="submitactions"><a className="primarybutton" href="https://easychair.org/conferences/?conf=evolveir2027" target="_blank" rel="noreferrer">Submit your paper</a><span>Submissions are open via EasyChair.</span></div>
       <div className="submissiondetails">
@@ -123,8 +122,8 @@ export default function Home() {
         <h3>Submission details</h3>
         <p>Submissions must be original and must not have been previously published or accepted for publication in substantially similar form in a peer-reviewed journal, conference, or workshop. Preprints deposited on arXiv or similar repositories are eligible.</p>
         <p>Authors should prepare their papers using the CEUR-ART one-column template (LaTeX or Word). Use the <a href="https://www.overleaf.com/latex/templates/template-for-submissions-to-ceur-workshop-proceedings-ceur-ws-dot-org/wqyfdgftmcfw" target="_blank" rel="noreferrer">Overleaf CEUR-ART template</a> or download the <a href="http://ceur-ws.org/Vol-XXX/CEURART.zip" target="_blank" rel="noreferrer">offline CEUR-ART package</a>. Further CEUR submission guidance is available at <a href="https://ceur-ws.org/HOWTOSUBMIT.html" target="_blank" rel="noreferrer">ceur-ws.org/HOWTOSUBMIT.html</a>.</p>
-        <p>All submissions must be written in English and submitted as anonymised PDF files through <a href="https://easychair.org/conferences/?conf=evolveir2027" target="_blank" rel="noreferrer">EasyChair</a>.</p>
-        <p>Submissions that are not properly anonymised, do not comply with the CEUR-ART template, or do not follow these guidelines may be rejected without review.</p>
+        <p>All submissions must be written in English and submitted as PDF files through <a href="https://easychair.org/conferences/?conf=evolveir2027" target="_blank" rel="noreferrer">EasyChair</a>. Review is single-blind: author names and affiliations should be included on the submitted paper.</p>
+        <p>Submissions that do not comply with the CEUR-ART template or do not follow these guidelines may be rejected without review.</p>
         <p>Accepted papers are planned for publication in CEUR Workshop Proceedings, subject to the number of eligible contributions and CEUR publication requirements. Camera-ready formatting, licenses, and author agreements will be communicated after acceptance. Authors of selected papers may be invited to submit an extended version to a journal special issue.</p>
         <p>Accepted papers will have to be presented at the workshop by one of the authors in person, and at least one author for each accepted contribution will be required to register and attend.</p>
         <p>Authors, programme committee members, and organisers are expected to follow the <a href="https://www.acm.org/publications/policies/new-acm-policy-on-authorship" target="_blank" rel="noreferrer">ACM Policy on Authorship</a>, the <a href="https://www.acm.org/special-interest-groups/volunteer-resources/acm-conflict-of-interest-policy" target="_blank" rel="noreferrer">ACM Conflict of Interest Policy</a>, and the <a href="https://www.acm.org/code-of-ethics" target="_blank" rel="noreferrer">ACM Code of Ethics and Professional Conduct</a>.</p>
@@ -139,7 +138,7 @@ export default function Home() {
       <div className="datelist">
         <motion.div key="submission" {...reveal}><span>Paper submission</span><strong>17 January 2027</strong></motion.div>
         <motion.div key="notification" {...reveal}><span>Acceptance notification</span><strong>3 February 2027</strong></motion.div>
-        <motion.div key="camera" {...reveal}><span>Camera-ready deadline</span><strong>To be announced</strong></motion.div>
+        <motion.div key="camera" {...reveal}><span>Camera-ready deadline</span><strong>10 February 2027</strong></motion.div>
         <motion.div {...reveal} className="confirmed"><span>Workshop</span><strong>25 March 2027</strong></motion.div>
       </div>
       <p>All paper deadlines are 23:59 Anywhere on Earth (AoE).</p>
